@@ -84,6 +84,27 @@ import Navbar from '../components/Navbar.vue'
 import {onMounted, ref } from 'vue'
 import { getItems, createItem, type Item } from '../api'
 
+const items = ref<Item[]>([])
+const errorMessage = ref('')
+
+onMounted(async () => {
+  try {
+    items.value = await getItems()
+  } catch (error) {
+    errorMessage.value =
+      error instanceof Error ? error.message : 'Gagal memuat data'
+  }
+})
+
+async function submitItem() {
+  await createItem({
+    name: 'Dompet Hitam',
+    location: 'Area Parkir',
+    date: '2026-12-13',
+    type: 'lost'
+  })
+}
+
 const form = reactive({
   type: '',
   name: '',
