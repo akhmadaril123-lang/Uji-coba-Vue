@@ -82,7 +82,7 @@
 import { reactive } from 'vue'
 import Navbar from '../components/Navbar.vue'
 import {onMounted, ref } from 'vue'
-import { getItems, createItem, type Item } from '../api'
+import { getItems, createItem, type Item } from '../api.ts'
 
 const items = ref<Item[]>([])
 const errorMessage = ref('')
