@@ -23,6 +23,8 @@ export async function createItem(data: {
   location: string
   date: string
   type: 'lost' | 'found'
+  description: string
+  contact: string
 }) {
   const response = await fetch(`${API_URL}/api/items`, {
     method: 'POST',
