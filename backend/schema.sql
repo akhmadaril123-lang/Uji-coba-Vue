@@ -3,7 +3,9 @@ CREATE TABLE IF NOT EXISTS items (
   name TEXT NOT NULL,
   location TEXT NOT NULL,
   date TEXT NOT NULL,
-  type TEXT NOT NULL
+  type TEXT NOT NULL,
+  description TEXT NOT NULL DEFAULT '',
+  contact TEXT NOT NULL DEFAULT ''
 );
 
 INSERT INTO items(name, location, date, type) VALUES
