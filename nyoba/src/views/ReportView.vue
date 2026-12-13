@@ -81,6 +81,8 @@
 <script setup lang="ts">
 import { reactive } from 'vue'
 import Navbar from '../components/Navbar.vue'
+import {onMounted, ref } from 'vue'
+import { getItems, createItem, type Item } from '../api'
 
 const form = reactive({
   type: '',
