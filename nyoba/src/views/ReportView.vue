@@ -96,14 +96,6 @@ onMounted(async () => {
   }
 })
 
-async function submitItem() {
-  await createItem({
-    name: 'Dompet Hitam',
-    location: 'Area Parkir',
-    date: '2026-12-13',
-    type: 'lost'
-  })
-}
 
 const form = reactive({
   type: '',
@@ -114,10 +106,21 @@ const form = reactive({
   contact: ''
 })
 
-function submitReport() {
-  alert('Laporan berhasil disiapkan!')
+async function submitReport() {
+  try {
+    await createItem({
+      name: form.name,
+      location: form.location,
+      date: form.date,
+      type: form.type as 'lost' | 'found',
+      description: form.description,
+      contact: form.contact
+    })
 
-  console.log('Data laporan:', { ...form })
+    alert('Laporan berhasil dikirim!')
+  } catch (error) {
+    alert(error instanceof Error ? error.message : 'Gagal mengirim laporan')
+  }
 }
 </script>
 
