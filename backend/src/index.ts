@@ -23,11 +23,29 @@ app.get('/api/items', async (c) => {
 })
 
 // Tambah laporan barang baru
+// app.post('/api/items', async (c) => {
+//   const { name, location, date, type } = await c.req.json() as { name: string; location: string; date: string; type: string }
+//   await c.env.DB.prepare(
+//     'INSERT INTO items (name, location, date, type) VALUES (?, ?, ?, ?)'
+//   ).bind(name, location, date, type).run()
+
+//   return c.json({ message: 'Barang berhasil ditambahkan' }, 201)
+// })
 app.post('/api/items', async (c) => {
-  const { name, location, date, type } = await c.req.json() as { name: string; location: string; date: string; type: string }
+  const { name, location, date, type, description, contact } =
+    await c.req.json() as {
+      name: string
+      location: string
+      date: string
+      type: string
+      description: string
+      contact: string
+    }
+
   await c.env.DB.prepare(
-    'INSERT INTO items (name, location, date, type) VALUES (?, ?, ?, ?)'
-  ).bind(name, location, date, type).run()
+    `INSERT INTO items (name, location, date, type, description, contact)
+     VALUES (?, ?, ?, ?, ?, ?)`
+  ).bind(name, location, date, type, description, contact).run()
 
   return c.json({ message: 'Barang berhasil ditambahkan' }, 201)
 })
